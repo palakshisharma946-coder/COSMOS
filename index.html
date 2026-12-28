@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="color-scheme" content="dark" />
+  <title>COSMOS — An Interactive Journey Through Our Solar System</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2338bdf8'/%3E%3C/svg%3E"
+  />
+
+  <!-- Minimal futuristic typography with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Space+Grotesk:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="intro.css?v=2" />
+
+  <!-- Inline black background prevents any flash of white before CSS loads -->
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #000000;
+      color: #ffffff;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <main id="cosmos-intro" class="intro-root is-loading" aria-label="Cosmos cinematic intro">
+    <!-- Full-viewport 16:9 canvas stage -->
+    <div class="stage" aria-hidden="true">
+      <canvas id="frame-canvas" width="1280" height="720"></canvas>
+      <!-- Subtle electric-blue radial glow & edge vignette for cinematic depth -->
+      <div class="stage-atmosphere"></div>
+    </div>
+
+    <!-- Whisper-thin preload filament along the bottom edge (hidden once playing) -->
+    <div
+      id="loader"
+      class="loader"
+      role="progressbar"
+      aria-label="Loading intro sequence"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <div class="loader-track">
+        <div id="loader-bar" class="loader-bar"></div>
+      </div>
+      <span id="loader-text" class="loader-text">INITIALIZING</span>
+    </div>
+
+    <!-- Unobtrusive Skip Intro trigger (top-right, clear of the 16:9 center and lower frame mark) -->
+    <button id="skip-btn" class="skip-btn" type="button" aria-label="Skip intro animation">
+      Skip Intro
+    </button>
+
+    <!-- Post-sequence cinematic title & CTA reveal -->
+    <section id="reveal-overlay" class="reveal-overlay" aria-live="polite">
+      <div class="reveal-content">
+        <h1 id="cosmos-title" class="cosmos-title" aria-label="COSMOS">
+          <span class="title-letter" style="--i: 0" aria-hidden="true">C</span>
+          <span class="title-letter" style="--i: 1" aria-hidden="true">O</span>
+          <span class="title-letter" style="--i: 2" aria-hidden="true">S</span>
+          <span class="title-letter" style="--i: 3" aria-hidden="true">M</span>
+          <span class="title-letter" style="--i: 4" aria-hidden="true">O</span>
+          <span class="title-letter" style="--i: 5" aria-hidden="true">S</span>
+        </h1>
+
+        <p class="cosmos-subtitle">
+          AN INTERACTIVE JOURNEY THROUGH OUR SOLAR SYSTEM
+        </p>
+
+        <div class="cta-wrap">
+          <button id="enter-btn" class="enter-btn" type="button">
+            <span class="enter-btn-glow" aria-hidden="true"></span>
+            <span class="enter-btn-label">ENTER THE UNIVERSE</span>
+            <span class="enter-btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smooth exit blackout / transition layer -->
+    <div id="transition-curtain" class="transition-curtain" aria-hidden="true"></div>
+
+    <!-- Minimal fallback notice shown only if no main website URL / onEnter handler is configured -->
+    <div id="transition-fallback" class="transition-fallback" aria-live="polite" hidden>
+      <button id="replay-btn" class="replay-btn" type="button">Replay Intro</button>
+    </div>
+  </main>
+
+  <!--
+    Integration config:
+    - Set `enterUrl` to your existing main Solar System page (e.g., "./solar-system.html" or "/home"), OR
+    - Provide `onEnter: () => { ... }` to trigger your SPA router / reveal your existing main container, OR
+    - Listen for the custom DOM event: window.addEventListener('cosmos:enter', () => { ... })
+  -->
+  <script>
+    window.COSMOS_INTRO_CONFIG = {
+      framesDir: 'public/frames/Creating_space_sequence_video_60cc5258-png-frames',
+      filePrefix: 'ezgif-frame-',
+      fileExtension: '.png',
+      padLength: 3,
+      startFrame: 1,
+      totalFrames: 96,
+      fps: 24,
+      concurrency: 6,
+      revealDelayMs: 260,
+      initialBlackHoldMs: 320,
+      enterUrl: './cosmos/index.html',
+      onEnter: null,
+    };
+  </script>
+  <script src="intro.js?v=2" defer></script>
+</body>
+</html>
+
